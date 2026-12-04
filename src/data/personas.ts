@@ -1,149 +1,172 @@
-export type PersonaKey = 'aarav' | 'class10' | 'final';
-export type TabName = 'agent' | 'roadmap' | 'projects' | 'opportunities';
-export type TaskTag = 'LEARN' | 'BUILD' | 'APPLY';
-export type RoadmapStatus = 'Completed' | 'In Progress' | 'Upcoming' | 'Locked';
+/**
+ * Preset student profiles and deep-clone utilities for CareerOS.
+ * Default active profile is personalized for Abhilash Reddy (B.Tech CSE — ACE Engineering College).
+ */
+import type {
+  PersonaOption,
+  PersonaProfile,
+  PresetPersonaKey,
+} from '../types/career';
 
-export interface TaskItem {
-  id: number;
-  tag: TaskTag;
-  title: string;
-  time: string;
-  done: boolean;
-}
+export const DEFAULT_PERSONA_KEY: PresetPersonaKey = 'abhilash';
 
-export interface RoadmapPhase {
-  phase: string;
-  title: string;
-  status: RoadmapStatus;
-  skills: string[];
-}
-
-export interface ProjectBlueprint {
-  title: string;
-  difficulty: string;
-  stack: string[];
-  impact: string;
-  readme: string;
-}
-
-export interface OpportunityItem {
-  title: string;
-  type: string;
-  match: number;
-  deadline: string;
-  gap: string;
-}
-
-export interface PersonaProfile {
-  name: string;
-  goal: string;
-  hours: string;
-  readiness: number;
-  skills: string[];
-  tasks: TaskItem[];
-  roadmap: RoadmapPhase[];
-  projects: ProjectBlueprint[];
-  opportunities: OpportunityItem[];
-}
-
-export const PERSONA_OPTIONS: { key: PersonaKey; label: string }[] = [
-  { key: 'aarav', label: 'Aarav Sharma (2nd Yr B.Tech CSE)' },
+export const PERSONA_OPTIONS: readonly PersonaOption[] = [
+  { key: 'abhilash', label: 'Abhilash Reddy (B.Tech CSE — ACE Engineering College)' },
   { key: 'class10', label: 'Diya Verma (Class 10 Explorer)' },
   { key: 'final', label: 'Rohan Nair (Final Yr Placement Sprint)' },
 ];
 
-export const PERSONAS: Record<PersonaKey, PersonaProfile> = {
-  aarav: {
-    name: 'Aarav Sharma',
-    goal: 'Goal: SWE / AI Internship in 6 Months',
-    hours: '12 hrs/wk',
-    readiness: 42,
-    skills: ['Python', 'HTML/CSS', 'JavaScript', 'Git & GitHub', 'REST APIs'],
+export const PERSONAS: Record<PresetPersonaKey, PersonaProfile> = {
+  abhilash: {
+    name: 'Abhilash Reddy',
+    stage: 'B.Tech CSE Student — ACE Engineering College',
+    goal: 'Build AI & Full-Stack Projects, Win Hackathons, and Land a Top Software Engineering Internship',
+    hours: '14 hrs/week',
+    readiness: 48,
+    skills: [
+      'C Programming',
+      'Python',
+      'HTML/CSS',
+      'JavaScript',
+      'Git & GitHub',
+      'Linear Algebra',
+    ],
     tasks: [
-      { id: 1, tag: 'LEARN', title: 'Master Async/Await & Fetch API in JavaScript', time: '2.5 hrs', done: true },
-      { id: 2, tag: 'BUILD', title: 'Build Gemini API Backend Endpoint for Campus Notes AI', time: '4 hrs', done: true },
-      { id: 3, tag: 'BUILD', title: 'Push Clean README.md & Live Demo to GitHub', time: '2 hrs', done: false },
-      { id: 4, tag: 'APPLY', title: 'Register Team for Smart India Hackathon Internal Round', time: '1.5 hrs', done: false },
-      { id: 5, tag: 'LEARN', title: 'Solve 5 Array & HashMap Problems on LeetCode', time: '2 hrs', done: false },
+      {
+        id: 1,
+        tag: 'LEARN',
+        title: 'Master Async JavaScript, REST APIs & Matrix Operations for ML Pipelines',
+        time: '3 hrs',
+        done: true,
+      },
+      {
+        id: 2,
+        tag: 'BUILD',
+        title: 'Ship Full-Stack Gemini AI Backend + Glassmorphism Dashboard for CareerOS',
+        time: '4.5 hrs',
+        done: true,
+      },
+      {
+        id: 3,
+        tag: 'BUILD',
+        title: 'Publish Production GitHub README, Architecture Diagram & Live Demo URL',
+        time: '2 hrs',
+        done: false,
+      },
+      {
+        id: 4,
+        tag: 'APPLY',
+        title: 'Submit Final Prototype for PromptWars & Smart India Hackathon Internal Round',
+        time: '2 hrs',
+        done: false,
+      },
+      {
+        id: 5,
+        tag: 'LEARN',
+        title: 'Solve 6 C/Python DSA Problems (Arrays, Sliding Window & HashMaps)',
+        time: '2.5 hrs',
+        done: false,
+      },
     ],
     roadmap: [
       {
         phase: 'Phase 1 • Weeks 1–4',
-        title: 'Modern Web & API Foundations',
+        title: 'Core CS, C/Python & Modern Web Foundations',
         status: 'Completed',
-        skills: ['JS ES6+', 'Tailwind CSS', 'Git Workflows', 'JSON & REST'],
+        skills: ['C Programming', 'Python', 'HTML/CSS & JS ES6+', 'Git & GitHub', 'Linear Algebra'],
       },
       {
         phase: 'Phase 2 • Weeks 5–10',
-        title: 'AI-Powered Full-Stack Building',
+        title: 'AI & Full-Stack Engineering',
         status: 'In Progress',
-        skills: ['React / Next.js', 'Gemini API', 'Prompt Engineering', 'Vercel Deploy'],
+        skills: ['React & TypeScript', 'Node.js / FastAPI', 'Gemini API', 'Vector Math & Embeddings'],
       },
       {
         phase: 'Phase 3 • Weeks 11–16',
-        title: 'Hackathons & Open Source',
+        title: 'Hackathon Wins & Open-Source Impact',
         status: 'Upcoming',
-        skills: ['Rapid Prototyping', 'System Design Basics', 'PR Contributions'],
+        skills: ['Rapid MVP Architecture', 'Live Pitching', 'System Design Basics', 'Open-Source PRs'],
       },
       {
         phase: 'Phase 4 • Weeks 17–24',
-        title: 'Internship Conversion Sprint',
+        title: 'Top SWE Internship Conversion Sprint',
         status: 'Locked',
-        skills: ['DSA Patterns', 'Resume Quantifying', 'Mock Technical Interviews'],
+        skills: ['DSA Patterns', 'Quantified Tech Resume', 'Mock Coding Interviews', 'Cold Outreach'],
       },
     ],
     projects: [
       {
-        title: 'ScholarSync AI — Exam & Note Synthesizer',
-        difficulty: 'Intermediate • 10 Days',
-        stack: ['HTML/Tailwind', 'JavaScript', 'Gemini 2.5 Flash'],
-        impact: 'Demonstrates real multimodal/text processing and structured JSON output—top skill sought by AI startups.',
+        title: 'VectorLens AI — Linear Algebra & RAG Study Visualizer',
+        difficulty: 'Intermediate • 9 Days',
+        stack: ['Python', 'JavaScript', 'HTML/CSS', 'Linear Algebra', 'Gemini API'],
+        impact:
+          'Bridges your Linear Algebra foundation with real AI embeddings and interactive full-stack visualizations—instant standout for SWE & AI internship recruiters.',
         readme:
-          '# ScholarSync AI\nAn AI-powered study companion built for engineering students to turn raw lecture notes into active recall quizzes.\n\n## Tech Stack\n- Frontend: Tailwind CSS + Vanilla JS\n- AI Engine: Google Gemini API\n\n## Key Features\n- Instant concept breakdown\n- Auto-generated 5-question mock tests',
+          '# VectorLens AI\nAn interactive full-stack AI studio that visualizes cosine similarity, matrix projections, and RAG document retrieval for CS students.\n\n## Tech Stack\n- Frontend: HTML/CSS + JavaScript\n- AI & Math Core: Python + Linear Algebra + Gemini API\n- Version Control: Git & GitHub CI\n\n## Key Features\n- Live 2D/3D vector embedding explorer\n- Concept-to-quiz synthesizer powered by Gemini\n- Exportable hackathon pitch & architecture summary',
       },
       {
-        title: 'RepoPulse — Open Source Issue Matcher',
-        difficulty: 'Beginner+ • 7 Days',
-        stack: ['GitHub REST API', 'React', 'Gemini API'],
-        impact: 'Shows recruiters you understand Git workflows, API rate-limiting, and developer tooling.',
+        title: 'HackPulse — AI Full-Stack Hackathon Boilerplate & Pitch Co-Pilot',
+        difficulty: 'Intermediate • 7 Days',
+        stack: ['JavaScript', 'Python', 'REST APIs', 'Git & GitHub', 'Gemini API'],
+        impact:
+          'Shows product engineering speed, clean API design, and real hackathon execution readiness—directly aligned with winning national buildathons.',
         readme:
-          "# RepoPulse\nMatches beginner developers with 'good-first-issue' tickets based on their exact GitHub language profile.\n\n## Architecture\n- Fetches live repo metadata via GitHub API\n- Uses Gemini to summarize issue difficulty",
+          '# HackPulse\nRapid full-stack scaffolding and AI pitch evaluator built for college hackathon teams.\n\n## Architecture\n- Automated repo health & README scoring via GitHub API\n- Real-time judge rubric feedback powered by Gemini\n- 1-click sprint breakdown for 24-hour & 36-hour hackathons',
       },
     ],
     opportunities: [
       {
+        title: 'PromptWars • CareerOS Challenge (ACE Engineering College)',
+        type: 'Flagship Hackathon',
+        match: 95,
+        deadline: 'Active Sprint',
+        gap: 'High-impact match! Highlight live custom profile generation and full-stack Gemini integration during judging.',
+      },
+      {
         title: 'Smart India Hackathon (SIH) — Software Edition',
         type: 'National Hackathon',
-        match: 86,
+        match: 89,
         deadline: 'Closes in 9 days',
-        gap: 'Ready to enter! Pair your Python/JS stack with 1 UI designer and 1 backend teammate.',
+        gap: 'Strong fit with your Python, C & JS stack. Pair with 1 UI/UX teammate and ship a working live prototype.',
       },
       {
-        title: 'Google Solution Challenge',
-        type: 'Global Buildathon',
-        match: 79,
+        title: 'Google Solution Challenge & AI/SWE Summer Internships',
+        type: 'Global Buildathon & Internship Track',
+        match: 82,
         deadline: 'Closes in 21 days',
-        gap: 'Complete 1 deployed Gemini API prototype in Project Studio to hit 95% readiness.',
-      },
-      {
-        title: 'Early-Stage AI Startup — Frontend/AI Intern',
-        type: 'Paid Remote Internship',
-        match: 68,
-        deadline: 'Rolling Applications',
-        gap: 'Add 2 deployed live project links to your GitHub profile before applying.',
+        gap: 'Deploy 2 live full-stack AI repos with clean READMEs and maintain a 14 hrs/week DSA + build cadence.',
       },
     ],
   },
   class10: {
     name: 'Diya Verma',
-    goal: 'Goal: Choose Stream & Build Tech Foundation',
-    hours: '6 hrs/wk',
+    stage: 'Class 10 Student — Stream Explorer',
+    goal: 'Choose Stream & Build Tech Foundation',
+    hours: '6 hrs/week',
     readiness: 35,
     skills: ['Logic & Math', 'Scratch / Basic Python', 'Canva Design'],
     tasks: [
-      { id: 1, tag: 'LEARN', title: 'Complete Interactive Stream Explorer Quiz (MPC vs BiPC vs Commerce)', time: '1 hr', done: true },
-      { id: 2, tag: 'BUILD', title: 'Create Your First Personal Webpage in HTML & CSS', time: '2 hrs', done: false },
-      { id: 3, tag: 'APPLY', title: 'Explore Junior Science & Robotics Olympiad Tracks', time: '1 hr', done: false },
+      {
+        id: 1,
+        tag: 'LEARN',
+        title: 'Complete Interactive Stream Explorer Quiz (MPC vs BiPC vs Commerce)',
+        time: '1 hr',
+        done: true,
+      },
+      {
+        id: 2,
+        tag: 'BUILD',
+        title: 'Create Your First Personal Webpage in HTML & CSS',
+        time: '2 hrs',
+        done: false,
+      },
+      {
+        id: 3,
+        tag: 'APPLY',
+        title: 'Explore Junior Science & Robotics Olympiad Tracks',
+        time: '1 hr',
+        done: false,
+      },
     ],
     roadmap: [
       {
@@ -193,14 +216,33 @@ export const PERSONAS: Record<PersonaKey, PersonaProfile> = {
   },
   final: {
     name: 'Rohan Nair',
-    goal: 'Goal: Full-Time SDE Offer (Campus & Off-Campus)',
-    hours: '18 hrs/wk',
+    stage: 'B.Tech Final Year — Placement Sprint',
+    goal: 'Full-Time SDE Offer (Campus & Off-Campus)',
+    hours: '18 hrs/week',
     readiness: 74,
     skills: ['Java / C++', 'React', 'Node.js', 'SQL', 'System Design'],
     tasks: [
-      { id: 1, tag: 'BUILD', title: 'Deploy Full-Stack AI SaaS Capstone with Live Metrics', time: '5 hrs', done: true },
-      { id: 2, tag: 'LEARN', title: 'Complete 10 Blind-75 Graph & DP Problems', time: '6 hrs', done: true },
-      { id: 3, tag: 'APPLY', title: 'Submit Tailored Resume to 8 Product Companies', time: '3 hrs', done: false },
+      {
+        id: 1,
+        tag: 'BUILD',
+        title: 'Deploy Full-Stack AI SaaS Capstone with Live Metrics',
+        time: '5 hrs',
+        done: true,
+      },
+      {
+        id: 2,
+        tag: 'LEARN',
+        title: 'Complete 10 Blind-75 Graph & DP Problems',
+        time: '6 hrs',
+        done: true,
+      },
+      {
+        id: 3,
+        tag: 'APPLY',
+        title: 'Submit Tailored Resume to 8 Product Companies',
+        time: '3 hrs',
+        done: false,
+      },
     ],
     roadmap: [
       {
@@ -250,6 +292,35 @@ export const PERSONAS: Record<PersonaKey, PersonaProfile> = {
   },
 };
 
-export function clonePersona(key: PersonaKey): PersonaProfile {
-  return JSON.parse(JSON.stringify(PERSONAS[key])) as PersonaProfile;
+/**
+ * Creates a deep, mutation-safe clone of a PersonaProfile.
+ *
+ * @param profile - Source PersonaProfile object.
+ * @returns Independent deep copy of the profile.
+ */
+export function clonePersonaProfile(profile: PersonaProfile): PersonaProfile {
+  return {
+    ...profile,
+    skills: [...profile.skills],
+    tasks: profile.tasks.map((task) => ({ ...task })),
+    roadmap: profile.roadmap.map((phase) => ({
+      ...phase,
+      skills: [...phase.skills],
+    })),
+    projects: profile.projects.map((project) => ({
+      ...project,
+      stack: [...project.stack],
+    })),
+    opportunities: profile.opportunities.map((op) => ({ ...op })),
+  };
+}
+
+/**
+ * Returns a fresh deep clone of one of the built-in preset personas.
+ *
+ * @param key - Preset persona identifier.
+ * @returns Cloned PersonaProfile.
+ */
+export function clonePersona(key: PresetPersonaKey): PersonaProfile {
+  return clonePersonaProfile(PERSONAS[key]);
 }
